@@ -44,3 +44,55 @@ assert.strictEqual(lista2.obtenerTamanio(), 3);
 assert.deepStrictEqual(lista2.aArreglo(), ['Z', 'Y', 'X']);
 
 console.log('Todas las pruebas del MiniReto 2 pasaron correctamente.');
+
+// --- Pruebas MiniReto 3: Casos borde ---
+
+// 1. Eliminar en una lista vacía
+const listaVacia = new ListaEnlazada();
+assert.strictEqual(listaVacia.eliminar((x) => x === 1), null);
+assert.strictEqual(listaVacia.cabeza, null);
+assert.strictEqual(listaVacia.cola, null);
+assert.strictEqual(listaVacia.obtenerTamanio(), 0);
+
+// 2. Eliminar el único nodo
+const listaUnica = new ListaEnlazada();
+listaUnica.agregarAlFinal('UNICO');
+assert.strictEqual(listaUnica.eliminar((x) => x === 'UNICO'), 'UNICO');
+assert.strictEqual(listaUnica.cabeza, null);
+assert.strictEqual(listaUnica.cola, null);
+assert.strictEqual(listaUnica.obtenerTamanio(), 0);
+
+// 3. Eliminar la cabeza
+const listaBordes = new ListaEnlazada();
+listaBordes.agregarAlFinal('N1');
+listaBordes.agregarAlFinal('N2');
+listaBordes.agregarAlFinal('N3');
+listaBordes.agregarAlFinal('N4');
+
+assert.strictEqual(listaBordes.eliminar((x) => x === 'N1'), 'N1');
+assert.strictEqual(listaBordes.cabeza.dato, 'N2');
+assert.strictEqual(listaBordes.cola.dato, 'N4');
+assert.strictEqual(listaBordes.obtenerTamanio(), 3);
+
+// 4. Eliminar la cola
+assert.strictEqual(listaBordes.eliminar((x) => x === 'N4'), 'N4');
+assert.strictEqual(listaBordes.cabeza.dato, 'N2');
+assert.strictEqual(listaBordes.cola.dato, 'N3');
+assert.strictEqual(listaBordes.cola.siguiente, null);
+assert.strictEqual(listaBordes.obtenerTamanio(), 2);
+
+// 5. Eliminar algo que no existe
+assert.strictEqual(listaBordes.eliminar((x) => x === 'INEXISTENTE'), null);
+assert.strictEqual(listaBordes.cabeza.dato, 'N2');
+assert.strictEqual(listaBordes.cola.dato, 'N3');
+assert.strictEqual(listaBordes.obtenerTamanio(), 2);
+
+// 6. Insertar después de la cola
+assert.strictEqual(listaBordes.insertarDespuesDe((x) => x === 'N3', 'N5'), true);
+assert.strictEqual(listaBordes.cabeza.dato, 'N2');
+assert.strictEqual(listaBordes.cola.dato, 'N5');
+assert.strictEqual(listaBordes.cola.siguiente, null);
+assert.strictEqual(listaBordes.obtenerTamanio(), 3);
+assert.deepStrictEqual(listaBordes.aArreglo(), ['N2', 'N3', 'N5']);
+
+console.log('Todas las pruebas de casos borde del MiniReto 3 pasaron correctamente.');
