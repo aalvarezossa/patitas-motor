@@ -1,4 +1,4 @@
-const Nodo = require('./Nodo');
+const Nodo = require("./Nodo");
 
 class ListaEnlazada {
   constructor() {
@@ -7,34 +7,24 @@ class ListaEnlazada {
     this.tamanio = 0;
   }
 
-  estaVacia() {
-    return this.tamanio === 0;
-  }
-
-  obtenerTamanio() {
-    return this.tamanio;
-  }
-
   agregarAlFinal(dato) {
-    const nuevoNodo = new Nodo(dato);
-    if (this.estaVacia()) {
-      this.cabeza = nuevoNodo;
-      this.cola = nuevoNodo;
+    const nuevo = new Nodo(dato);
+    if (!this.cabeza) {
+      this.cabeza = nuevo;
+      this.cola = nuevo;
     } else {
-      this.cola.siguiente = nuevoNodo;
-      this.cola = nuevoNodo;
+      this.cola.siguiente = nuevo;
+      this.cola = nuevo;
     }
     this.tamanio++;
   }
 
   agregarAlInicio(dato) {
-    const nuevoNodo = new Nodo(dato);
-    if (this.estaVacia()) {
-      this.cabeza = nuevoNodo;
-      this.cola = nuevoNodo;
-    } else {
-      nuevoNodo.siguiente = this.cabeza;
-      this.cabeza = nuevoNodo;
+    const nuevo = new Nodo(dato);
+    nuevo.siguiente = this.cabeza;
+    this.cabeza = nuevo;
+    if (!this.cola) {
+      this.cola = nuevo;
     }
     this.tamanio++;
   }
@@ -53,7 +43,14 @@ class ListaEnlazada {
     return resultado;
   }
 
-  // O(n) - Devuelve el primer dato que cumple la función condicion, o null
+  estaVacia() {
+    return this.tamanio === 0;
+  }
+
+  obtenerTamanio() {
+    return this.tamanio;
+  }
+
   buscar(condicion) {
     let actual = this.cabeza;
     while (actual !== null) {
@@ -65,16 +62,15 @@ class ListaEnlazada {
     return null;
   }
 
-  // O(n) - Inserta un nuevo nodo después del primero que cumpla condicion
   insertarDespuesDe(condicion, dato) {
     let actual = this.cabeza;
     while (actual !== null) {
       if (condicion(actual.dato)) {
-        const nuevoNodo = new Nodo(dato);
-        nuevoNodo.siguiente = actual.siguiente;
-        actual.siguiente = nuevoNodo;
+        const nuevo = new Nodo(dato);
+        nuevo.siguiente = actual.siguiente;
+        actual.siguiente = nuevo;
         if (actual === this.cola) {
-          this.cola = nuevoNodo;
+          this.cola = nuevo;
         }
         this.tamanio++;
         return true;
@@ -84,35 +80,37 @@ class ListaEnlazada {
     return false;
   }
 
-  // O(n) - Elimina el primer nodo que cumple condicion y devuelve su dato
   eliminar(condicion) {
-    if (this.estaVacia()) {
+    if (!this.cabeza) {
       return null;
     }
 
-    let anterior = null;
-    let actual = this.cabeza;
+    // Caso 1: eliminar la cabeza
+    if (condicion(this.cabeza.dato)) {
+      const eliminado = this.cabeza.dato;
+      this.cabeza = this.cabeza.siguiente;
+      if (!this.cabeza) {
+        this.cola = null;
+      }
+      this.tamanio--;
+      return eliminado;
+    }
 
-    while (actual !== null) {
-      if (condicion(actual.dato)) {
-        if (anterior === null) {
-          // Caso 1: Eliminar cabeza (y posiblemente el único nodo)
-          this.cabeza = actual.siguiente;
-          if (this.cabeza === null) {
-            this.cola = null;
-          }
-        } else {
-          // Caso 2 y 3: Eliminar nodo intermedio o cola
-          anterior.siguiente = actual.siguiente;
-          if (actual === this.cola) {
-            this.cola = anterior;
-          }
+    // Caso 2 y 3: eliminar intermedio o cola
+    let anterior = this.cabeza;
+    while (anterior.siguiente !== null) {
+      if (condicion(anterior.siguiente.dato)) {
+        const eliminado = anterior.siguiente.dato;
+        const objetivoEsCola = anterior.siguiente === this.cola;
+        anterior.siguiente = anterior.siguiente.siguiente;
+        if (objetivoEsCola) {
+          this.cola = anterior;
+          this.cola.siguiente = null;
         }
         this.tamanio--;
-        return actual.dato;
+        return eliminado;
       }
-      anterior = actual;
-      actual = actual.siguiente;
+      anterior = anterior.siguiente;
     }
 
     return null;
