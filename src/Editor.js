@@ -49,10 +49,8 @@ class Editor {
     const historial = this.registro.obtenerHistorial(accion.mascota);
 
     if (accion.tipo === "AGREGAR" && historial) {
-      // Revertir agregar: eliminar la atención insertada
       historial.eliminar((item) => item === accion.atencion);
     } else if (accion.tipo === "ELIMINAR") {
-      // Revertir eliminar: reinsertar la atención en el historial
       this.registro.registrarAtencion(accion.mascota, accion.atencion);
     }
 

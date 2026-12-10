@@ -35,7 +35,6 @@ assert.strictEqual(colaTurnos.tamanio(), 0);
 
 console.log("Pruebas unitarias de Cola pasaron correctamente.");
 
-// Benchmark: 100.000 turnos (Cola con nodos vs Array con push/shift)
 const N = 100000;
 
 const colaBench = new Cola();

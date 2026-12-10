@@ -23,43 +23,35 @@ function logPaso(num, descripcion) {
   );
 }
 
-// 1. agregar A
 editor.agregar(mascota, atencionA);
 logPaso(1, "agregar A");
 assert.deepStrictEqual(motivosHistorial(), ["A"]);
 
-// 2. agregar B
 editor.agregar(mascota, atencionB);
 logPaso(2, "agregar B");
 assert.deepStrictEqual(motivosHistorial(), ["A", "B"]);
 
-// 3. eliminar A
 editor.eliminar(mascota, (item) => item.motivo === "A");
 logPaso(3, "eliminar A");
 assert.deepStrictEqual(motivosHistorial(), ["B"]);
 
-// 4. deshacer (revierte eliminar A -> vuelve A)
 editor.deshacer();
 logPaso(4, "deshacer");
 assert.deepStrictEqual(motivosHistorial(), ["B", "A"]);
 
-// 5. deshacer (revierte agregar B -> quita B)
 editor.deshacer();
 logPaso(5, "deshacer");
 assert.deepStrictEqual(motivosHistorial(), ["A"]);
 
-// 6. rehacer (reaplica agregar B)
 editor.rehacer();
 logPaso(6, "rehacer");
 assert.deepStrictEqual(motivosHistorial(), ["A", "B"]);
 
-// 7. agregar C (vacía pila de rehacer)
 editor.agregar(mascota, atencionC);
 logPaso(7, "agregar C");
 assert.deepStrictEqual(motivosHistorial(), ["A", "B", "C"]);
 assert.strictEqual(editor.pilaRehacer.estaVacia(), true);
 
-// 8. rehacer (no debe hacer nada porque rehacer está vacía)
 const hizoRehacer = editor.rehacer();
 logPaso(8, "rehacer (sin efecto)");
 assert.strictEqual(hizoRehacer, false);
